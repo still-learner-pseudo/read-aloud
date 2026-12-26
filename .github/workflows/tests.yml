@@ -52,3 +52,19 @@ jobs:
             libva2 libva-drm2 libva-x11-2
       - run: pip install -e ".[dev]"
       - run: pytest -v
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - run: ./gradlew --console=plain lintDebug assembleDebug assembleDebugAndroidTest
+        working-directory: android

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "read-aloud"
-version = "0.2.0"
+version = "0.3.0"
 description = "Reads PDFs and documents out loud, highlighting each word as it is spoken."
 readme = "README.md"
 license = "Apache-2.0"
@@ -24,6 +24,7 @@ dependencies = [
   "numpy>=1.26",
   "certifi",
   "mammoth>=1.8",
+  "markdown>=3.5",
   "striprtf>=0.0.26",
 ]
 

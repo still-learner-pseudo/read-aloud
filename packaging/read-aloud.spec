@@ -26,12 +26,14 @@ a = Analysis(
     excludes=["torch", "lightning", "tensorboard", "tkinter", "PySide6.QtWebEngineCore",
               "PySide6.QtQml", "PySide6.QtQuick", "PySide6.Qt3DCore"],
 )
-exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="Read Aloud", console=False)
+exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="Read Aloud", console=False,
+    icon=root + ("/packaging/icon.icns" if sys.platform == "darwin" else "/packaging/icon.ico"))
 bundle = COLLECT(exe, a.binaries, a.datas, name="Read Aloud")
 if sys.platform == "darwin":
     app = BUNDLE(
         bundle,
         name="Read Aloud.app",
+        icon=root + "/packaging/icon.icns",
         bundle_identifier="io.github.still-learner-pseudo.read-aloud",
         info_plist={
             "NSHighResolutionCapable": True,
