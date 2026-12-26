@@ -29,3 +29,7 @@ The tests need no sound card and no internet. GitHub runs them on Windows, macOS
 ## Reporting a page that is read wrongly
 
 Please attach the page if you are allowed to share it. If not, a description of its columns, boxes and pictures helps too.
+
+## Licence of contributions
+
+By contributing, you agree that your work is licensed under [Apache 2.0](LICENSE).

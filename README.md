@@ -3,10 +3,15 @@
 Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS and Linux.
 
 [![Tests](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml/badge.svg)](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/still-learner-pseudo/read-aloud)](https://github.com/still-learner-pseudo/read-aloud/releases/latest)
+[![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+
+[Features](#features) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Contribute](#contribute) · [Licence](#licence)
 
 ![Read Aloud showing a two-column page with the spoken word highlighted](docs/wide.png)
 
-## What it does
+## Features
 
 - **Reads in the right order.** Columns, headings and text flowing around boxes are followed the way a person would read them. A box such as "Did you know?" that interrupts a paragraph is read after that paragraph ends. Sentences that run over a page break are read as one.
 - **Starts where you click.** Click or tap any word.
@@ -17,6 +22,8 @@ Opens a PDF or document, reads it out loud, and highlights each word as it is sp
 - **Remembers your place.** Every document opens where you stopped, and you can add bookmarks.
 - **Works with your computer's own voices**, and offers over 180 more natural [Piper](https://github.com/OHF-Voice/piper1-gpl) voices. You hear a sample before anything is downloaded. A voice is downloaded once and then works offline.
 - **Fits the screen**, whether wide, square or upright, in light and dark mode.
+
+<img src="docs/narrow.png" alt="The same page in a narrow window, with the controls stacked below it" width="260">
 
 Your documents never leave your computer. The internet is only used for voice samples and downloads.
 
@@ -93,4 +100,4 @@ Bug reports and changes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-[GPL-3.0-or-later](LICENSE), because the program builds on Piper. Each downloadable voice has a licence of its own, linked in the window that asks before the download. Some do not allow commercial use.
+The code is licensed under [Apache 2.0](LICENSE). The ready-made programs also contain the Piper voice engine, so they are distributed under the GPL-3.0. Downloaded voices have licences of their own. [THIRD_PARTY.md](THIRD_PARTY.md) has the details.

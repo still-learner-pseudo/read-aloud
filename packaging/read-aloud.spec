@@ -4,7 +4,13 @@ import sys
 from PyInstaller.utils.hooks import collect_all
 
 root = SPECPATH + "/.."
-datas = [(root + "/src/read_aloud/ui/assets", "read_aloud/ui/assets")]
+datas = [
+    (root + "/src/read_aloud/ui/assets", "read_aloud/ui/assets"),
+    (root + "/LICENSE", "licences"),
+    (root + "/NOTICE", "licences"),
+    (root + "/THIRD_PARTY.md", "licences"),
+    (root + "/packaging/GPL-3.0.txt", "licences"),
+]
 binaries, hidden = [], []
 for package in ("piper_tts", "pypdfium2_raw", "mammoth"):
     d, b, h = collect_all(package, exclude_datas=["**/img/*", "**/train/**"])
