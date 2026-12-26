@@ -1,3 +1,5 @@
+<img src="packaging/icon.svg" alt="" width="96" align="right">
+
 # Read Aloud
 
 Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS, Linux and Android.
