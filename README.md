@@ -1,6 +1,7 @@
-<img src="packaging/icon.svg" alt="" width="96" align="right">
-
-# Read Aloud
+<h1>
+  <img src="packaging/icon.svg" alt="" width="84" align="right">
+  <img src="docs/spacer.svg" alt="" width="1" height="84" align="middle">Read Aloud
+</h1>
 
 Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS, Linux and Android.
 
@@ -9,7 +10,7 @@ Opens a PDF or document, reads it out loud, and highlights each word as it is sp
 [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
-[Features](#features) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Contribute](#contribute) · [Licence](#licence)
+[Features](#features) · [On Android](#on-android) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Contribute](#contribute) · [Licence](#licence)
 
 ![Read Aloud showing a two-column page with the spoken word highlighted](docs/wide.png)
 
