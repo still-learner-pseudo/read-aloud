@@ -89,6 +89,11 @@ class Shape:
     is_line: bool = False
 
 
+def is_cjk(ch: str) -> bool:
+    """Scripts written without spaces, where every character is highlighted alone."""
+    return "\u3040" <= ch <= "\u30ff" or "\u3400" <= ch <= "\u9fff" or "\uf900" <= ch <= "\ufaff"
+
+
 # What a paragraph is. Everything but TEXT and CAPTION can be left unread.
 TEXT = "text"
 CAPTION = "caption"

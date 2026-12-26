@@ -10,7 +10,7 @@ from pathlib import Path
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
 
-from .geometry import Rect, Shape, Word, union
+from .geometry import Rect, Shape, Word, is_cjk, union
 
 _HYPHENS = {"\x02", "\xad", "\ufffe"}
 _REFERENCE_MARKS = set("0123456789*†‡§¶,")
@@ -25,11 +25,6 @@ class DocumentError(Exception):
 
 class PasswordRequired(DocumentError):
     pass
-
-
-def is_cjk(ch: str) -> bool:
-    """Scripts written without spaces, where every character is highlighted alone."""
-    return "\u3040" <= ch <= "\u30ff" or "\u3400" <= ch <= "\u9fff" or "\uf900" <= ch <= "\ufaff"
 
 
 class PdfDocument:
@@ -58,11 +53,11 @@ class PdfDocument:
             self._sizes[index] = self._doc.get_page_size(index)
         return self._sizes[index]
 
-    def render(self, index: int, scale: float) -> tuple[bytes, int, int, int]:
-        """Return (BGRx pixels, width, height, stride)."""
+    def render(self, index: int, scale: float, rgba: bool = False) -> tuple[bytes, int, int, int]:
+        """Return (pixels, width, height, stride). Pixels are BGRx unless ``rgba`` is set."""
         page = self._doc[index]
         try:
-            bitmap = page.render(scale=scale, prefer_bgrx=True, rev_byteorder=False)
+            bitmap = page.render(scale=scale, prefer_bgrx=True, rev_byteorder=rgba)
             try:
                 return bytes(bitmap.buffer), bitmap.width, bitmap.height, bitmap.stride
             finally:

@@ -5,8 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..geometry import Word
-from ..pdf import is_cjk
+from ..geometry import Word, is_cjk
 
 MAX_CHARS = 230
 
