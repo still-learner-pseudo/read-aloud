@@ -26,6 +26,17 @@ The tests need no sound card and no internet. GitHub runs them on Windows and Li
 - `layout.py` must not depend on Qt or PDFium.
 - PDFium is not thread safe. Only use `PdfDocument` and `Book` from the main thread.
 
+## The Android app
+
+You need Android Studio, or the Android SDK with Java 17, and Python 3.13. From the `android` folder:
+
+```sh
+./gradlew installDebug               # build and install on a connected device
+./gradlew connectedDebugAndroidTest  # tests that use the device's real voice
+```
+
+The reading engine is copied from `src/read_aloud` during the build. The shared modules must not import Qt, NumPy or Piper; `tests/test_bridge.py` checks this. `bridge.py` is the only Python file that belongs to the app alone.
+
 ## Reporting a page that is read wrongly
 
 Please attach the page if you are allowed to share it. If not, a description of its columns, boxes and pictures helps too.

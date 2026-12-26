@@ -1,6 +1,6 @@
 # Read Aloud
 
-Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS and Linux.
+Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS, Linux and Android.
 
 [![Tests](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml/badge.svg)](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/github/v/release/still-learner-pseudo/read-aloud)](https://github.com/still-learner-pseudo/read-aloud/releases/latest)
@@ -27,6 +27,19 @@ Opens a PDF or document, reads it out loud, and highlights each word as it is sp
 <img src="docs/narrow.png" alt="The same page in a narrow window, with the controls stacked below it" width="260">
 
 Your documents never leave your computer. The internet is only used for voice samples and downloads.
+
+## On Android
+
+<img src="docs/android.png" alt="The Android app reading a page, with the spoken word highlighted" width="260">
+
+The Android app reads pages in the same way, because it uses the same reading engine.
+
+- Tap a word to start there, swipe to turn the page, pinch to zoom, and drag the red handles to skip headers and footers.
+- It goes on reading while the screen is off, with controls on the lock screen and on headphones.
+- It uses the voices on your phone. **Get more voices** opens Android's own voice installer.
+- It has no permission to use the internet, so your documents cannot leave the phone.
+
+It needs Android 8 or newer on a 64-bit ARM phone or tablet, which covers most devices of recent years. The Piper voices of the desktop program are not available on Android.
 
 ## Install
 
@@ -91,7 +104,8 @@ PDF, DOCX, EPUB, TXT, Markdown, HTML, RTF and ODT open directly. DOC, PPT, PPTX 
 | [`speech/`](src/read_aloud/speech) | Voices, word timing, and speed change without pitch change |
 | [`player.py`](src/read_aloud/player.py) | Prepares sentences ahead, plays them and reports each word |
 | [`library.py`](src/read_aloud/library.py) | Reading positions, bookmarks and settings for each document |
-| [`ui/`](src/read_aloud/ui) | The window |
+| [`ui/`](src/read_aloud/ui) | The desktop window |
+| [`android/`](android) | The Android app: screens and playback in Kotlin, around the same Python engine |
 
 Speech is made once at normal speed and stretched while it plays. That is why a new speed takes effect at once and the highlight stays in step.
 
@@ -101,4 +115,4 @@ Bug reports and changes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-The code is licensed under [Apache 2.0](LICENSE). The ready-made programs also contain the Piper voice engine, so they are distributed under the GPL-3.0. Downloaded voices have licences of their own. [THIRD_PARTY.md](THIRD_PARTY.md) has the details.
+The code is licensed under [Apache 2.0](LICENSE). The ready-made programs for Windows, macOS and Linux also contain the Piper voice engine, so they are distributed under the GPL-3.0. The Android app does not contain it. Downloaded voices have licences of their own. [THIRD_PARTY.md](THIRD_PARTY.md) has the details.

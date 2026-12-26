@@ -12,13 +12,24 @@ The source code in this repository is licensed under [Apache 2.0](LICENSE). It u
 | [NumPy](https://github.com/numpy/numpy) | BSD-3-Clause and others |
 | [Mammoth](https://github.com/mwilliamson/python-mammoth) | BSD-2-Clause |
 | [striprtf](https://github.com/joshy/striprtf) | BSD-3-Clause |
+| [Python-Markdown](https://github.com/Python-Markdown/markdown) | BSD-3-Clause |
 | [certifi](https://github.com/certifi/python-certifi) | MPL-2.0 |
 
 ## Ready-made programs
 
-The programs on the releases page contain Piper, so each program as a whole is distributed under the [GPL-3.0](packaging/GPL-3.0.txt). Their complete source is this repository at the matching version tag, together with the packages above.
+The programs for Windows, macOS and Linux on the releases page contain Piper, so each program as a whole is distributed under the [GPL-3.0](packaging/GPL-3.0.txt). Their complete source is this repository at the matching version tag, together with the packages above.
 
 If you want to share a changed program under other terms, leave Piper out. The voices of the operating system do not need it, but the code that estimates word timing uses its pronunciation tables and would need a replacement.
+
+## The Android app
+
+The app does not contain Piper or Qt. It contains PDFium, Mammoth, striprtf and Python-Markdown from the table above, and:
+
+| Package | Licence |
+| --- | --- |
+| [Python](https://www.python.org) | PSF-2.0 |
+| [Chaquopy](https://github.com/chaquo/chaquopy) | MIT |
+| [Kotlin](https://github.com/JetBrains/kotlin) and [AndroidX](https://github.com/androidx/androidx) | Apache-2.0 |
 
 ## Voices
 
