@@ -277,3 +277,61 @@ def test_bad_file_keeps_the_open_one(window, tmp_path):
     assert not window.open_file(bad)
     assert "damaged" in window.notice.text()
     assert window.book and window.view.words
+
+
+def offset_from_middle(view, word):
+    return view._to_view(word.rect).center().y() - view.viewport().height() / 2
+
+
+def test_spoken_line_stays_in_the_middle(window):
+    window.resize(1200, 600)
+    QApplication.processEvents()
+    view, words = window.view, window.view.words
+    for word in (words[0], words[len(words) // 2], words[-1], words[0]):
+        view.highlight(word, [word])
+        QTest.qWait(400)
+        assert abs(offset_from_middle(view, word)) <= word.height * view._scale
+    # The next page starts in the middle at once, without gliding there.
+    window.go_to_page(1)
+    word = view.words[0]
+    view.highlight(word, [word])
+    assert abs(offset_from_middle(view, word)) <= word.height * view._scale
+
+
+def test_words_on_one_line_do_not_move_the_page(window):
+    window.resize(1200, 600)
+    QApplication.processEvents()
+    view = window.view
+    line = [w for w in view.words if abs(w.baseline - view.words[0].baseline) < 1]
+    view.highlight(line[0], line)
+    QTest.qWait(400)
+    place = view.verticalScrollBar().value()
+    for word in line[1:]:
+        view.highlight(word, line)
+        QTest.qWait(20)
+        assert view.verticalScrollBar().value() == place
+
+
+def test_page_waits_after_the_reader_scrolls(window):
+    window.resize(1200, 600)
+    QApplication.processEvents()
+    view, words = window.view, window.view.words
+    view.highlight(words[0], [words[0]])
+    QTest.qWait(400)
+    view._reader_scrolled()
+    view.verticalScrollBar().setValue(200)
+    view.highlight(words[-1], [words[-1]])
+    QTest.qWait(400)
+    assert view.verticalScrollBar().value() == 200
+    view._hands_off_until = 0
+    view.highlight(words[-1], [words[-1]])
+    QTest.qWait(400)
+    assert abs(offset_from_middle(view, words[-1])) <= words[-1].height * view._scale
+
+
+def test_page_that_fits_the_window_stays_still(window):
+    window.view.set_zoom(0.4)
+    view = window.view
+    view.highlight(view.words[-1], [view.words[-1]])
+    QTest.qWait(400)
+    assert view.verticalScrollBar().value() == 0
