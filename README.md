@@ -14,6 +14,7 @@ Opens a PDF or document, reads it out loud, and highlights each word as it is sp
 ## Features
 
 - **Reads in the right order.** Columns, headings and text flowing around boxes are followed the way a person would read them. A box such as "Did you know?" that interrupts a paragraph is read after that paragraph ends. Sentences that run over a page break are read as one.
+- **Keeps the spoken line in the middle** of the window, so the page moves and your eyes do not. Scroll away and it waits a moment before following again.
 - **Starts where you click.** Click or tap any word.
 - **Changes speed while reading**, from 1× to 4×, without changing the pitch.
 - **Skips headers and footers.** Repeated ones are found for you. Drag the dotted lines, click on the page, or type a percentage for top and bottom separately.

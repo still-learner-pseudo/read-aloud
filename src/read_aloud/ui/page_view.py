@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 from PySide6.QtCore import QEasingCurve, QEvent, QPointF, QPropertyAnimation, QRectF, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QImage, QPainter, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import QAbstractScrollArea
@@ -12,6 +14,7 @@ from .theme import LIGHT, Theme
 _GAP = 18  # space around the page
 _GRAB = 14  # how close a pointer must be to a guide line to move it
 _MAX_MARGIN = 0.45
+_HANDS_OFF = 4.0  # seconds to leave the page alone after the reader scrolls
 WORD_COLOUR = QColor(255, 196, 0, 165)
 SENTENCE_COLOUR = QColor(255, 224, 110, 75)
 
@@ -47,11 +50,14 @@ class PageView(QAbstractScrollArea):
         self._touch_moved = False
         self._pinch: tuple[float, float] | None = None
         self._turn = 0
+        self._fresh = True  # a page just shown is placed at once, without gliding
+        self._hands_off_until = 0.0
         self._scroll = QPropertyAnimation(self.verticalScrollBar(), b"value", self)
-        self._scroll.setDuration(260)
+        self._scroll.setDuration(320)
         self._scroll.setEasingCurve(QEasingCurve.Type.InOutQuad)
         self.viewport().setMouseTracking(True)
         self.viewport().setAttribute(Qt.WidgetAttribute.WA_AcceptTouchEvents)
+        self.verticalScrollBar().sliderMoved.connect(self._reader_scrolled)
         self.setFrameShape(QAbstractScrollArea.Shape.NoFrame)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setAccessibleName("Page")
@@ -67,6 +73,8 @@ class PageView(QAbstractScrollArea):
         self._word, self._sentence = None, []
         self._layout()
         if changed:
+            self._fresh = True
+            self._hands_off_until = 0.0
             self._scroll.stop()
             self.verticalScrollBar().setValue(0)
         self.viewport().update()
@@ -89,23 +97,34 @@ class PageView(QAbstractScrollArea):
         self.viewport().update()
 
     def highlight(self, word: Word | None, sentence: list[Word], follow: bool = True) -> None:
+        had_word = self._word is not None
         self._word, self._sentence = word, sentence
+        if had_word != (word is not None):
+            self._set_ranges()
         if word and follow and word.page == self._page:
             self._follow(word)
         self.viewport().update()
 
-    def _follow(self, word: Word) -> None:
-        bar, height = self.verticalScrollBar(), self.viewport().height()
+    def _follow(self, word: Word, glide: bool = True) -> None:
+        """Keep the spoken line in the middle, so the page moves and the eyes do not."""
+        if time.monotonic() < self._hands_off_until:
+            return  # the reader has scrolled away to look at something
+        bar = self.verticalScrollBar()
         rect = self._to_view(word.rect)
-        if rect.top() < 0.12 * height or rect.bottom() > 0.78 * height:
-            target = round(bar.value() + rect.center().y() - 0.32 * height)
-            target = max(bar.minimum(), min(bar.maximum(), target))
-            running = self._scroll.state() == QPropertyAnimation.State.Running
-            if target != bar.value() and not (running and self._scroll.endValue() == target):
-                self._scroll.stop()
+        target = round(bar.value() + rect.center().y() - self.viewport().height() / 2)
+        target = max(bar.minimum(), min(bar.maximum(), target))
+        running = self._scroll.state() == QPropertyAnimation.State.Running
+        heading = self._scroll.endValue() if running else bar.value()
+        # Words on one line differ a little in height; that must not make the page tremble.
+        if abs(target - heading) > 0.5 * rect.height():
+            self._scroll.stop()
+            if glide and not self._fresh:
                 self._scroll.setStartValue(bar.value())
                 self._scroll.setEndValue(target)
                 self._scroll.start()
+            else:
+                bar.setValue(target)
+        self._fresh = False
         side = self.horizontalScrollBar()
         if rect.left() < 0 or rect.right() > self.viewport().width():
             side.setValue(round(side.value() + rect.center().x() - self.viewport().width() / 2))
@@ -132,18 +151,29 @@ class PageView(QAbstractScrollArea):
         # width, but never so much that lines become tiring to follow.
         base = fit_page if 1.3 <= fit_page <= fit_width else min(fit_width, 1.75)
         self._scale = base * self.zoom
-        full = self._full_height()
-        self.verticalScrollBar().setRange(0, max(0, round(full - area.height())))
+        self._set_ranges()
         self.verticalScrollBar().setPageStep(area.height())
         self.verticalScrollBar().setSingleStep(40)
-        wide = width * self._scale + 2 * _GAP
-        self.horizontalScrollBar().setRange(0, max(0, round(wide - area.width())))
         self.horizontalScrollBar().setPageStep(area.width())
+
+    def _set_ranges(self) -> None:
+        area = self.viewport().size()
+        over = round(self._full_height() - area.height())
+        # While a word is highlighted there is room to centre the first and last lines too.
+        # A page that fits the window whole stays where it is.
+        spare = area.height() // 2 if self._word and over > 0 else 0
+        self.verticalScrollBar().setRange(-spare, max(0, over) + spare)
+        wide = self._size[0] * self._scale + 2 * _GAP
+        self.horizontalScrollBar().setRange(0, max(0, round(wide - area.width())))
+
+    def _reader_scrolled(self, *_args) -> None:
+        self._scroll.stop()
+        self._hands_off_until = time.monotonic() + _HANDS_OFF
 
     def resizeEvent(self, event) -> None:  # noqa: N802
         self._layout()
-        if self._word:
-            self._follow(self._word)
+        if self._word and self._word.page == self._page:
+            self._follow(self._word, glide=False)
 
     def scrollContentsBy(self, dx: int, dy: int) -> None:  # noqa: N802
         self.viewport().update()
@@ -337,6 +367,7 @@ class PageView(QAbstractScrollArea):
         return True
 
     def _click(self, p: QPointF) -> None:
+        self._hands_off_until = 0.0  # choosing a word means: follow from here
         word = self.word_at(p)
         if word:
             self.wordClicked.emit(word)
@@ -374,7 +405,7 @@ class PageView(QAbstractScrollArea):
         if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
             self.set_zoom(self.zoom * (1.1 if event.angleDelta().y() > 0 else 1 / 1.1))
             return
-        self._scroll.stop()
+        self._reader_scrolled()
         bar, step = self.verticalScrollBar(), event.angleDelta().y()
         at_edge = bar.value() == (bar.minimum() if step > 0 else bar.maximum())
         if step and at_edge and not event.pixelDelta().y():
@@ -421,6 +452,7 @@ class PageView(QAbstractScrollArea):
                 self._move_guide(p)
             elif self._touch_moved or (p - self._touch_start).manhattanLength() > 10:
                 self._touch_moved = True
+                self._reader_scrolled()
                 delta = p - self._touch_last
                 for bar, d in (
                     (self.verticalScrollBar(), delta.y()),
