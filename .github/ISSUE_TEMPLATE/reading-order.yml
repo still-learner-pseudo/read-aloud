@@ -1,0 +1,15 @@
+name: A page is read in the wrong order
+description: Text is read out of order, skipped or read when it should not be
+labels: [reading order]
+body:
+  - type: textarea
+    attributes:
+      label: Which part is read wrongly?
+      description: Attach the page if you are allowed to share it.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is the right order?
+    validations:
+      required: true
