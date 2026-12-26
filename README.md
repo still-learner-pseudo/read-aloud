@@ -1,15 +1,24 @@
-<img src="packaging/icon.svg" alt="" width="96" align="right">
+<p align="center">
+  <img src="packaging/icon.svg" alt="Read Aloud logo" width="112">
+</p>
 
-# Read Aloud
+<h1 align="center">Read Aloud</h1>
 
-Opens a PDF or document, reads it out loud, and highlights each word as it is spoken. Runs on Windows, macOS, Linux and Android.
+<p align="center">
+  Opens a PDF or document, reads it out loud, and highlights each word as it is spoken.<br>
+  Runs on Windows, macOS, Linux and Android.
+</p>
 
-[![Tests](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml/badge.svg)](https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/still-learner-pseudo/read-aloud)](https://github.com/still-learner-pseudo/read-aloud/releases/latest)
-[![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+<p align="center">
+  <a href="https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml"><img src="https://github.com/still-learner-pseudo/read-aloud/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/still-learner-pseudo/read-aloud/releases/latest"><img src="https://img.shields.io/github/v/release/still-learner-pseudo/read-aloud" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache_2.0-blue" alt="Licence: Apache 2.0"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+"></a>
+</p>
 
-[Features](#features) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Contribute](#contribute) · [Licence](#licence)
+<p align="center">
+  <a href="#features">Features</a> · <a href="#on-android">On Android</a> · <a href="#install">Install</a> · <a href="#use">Use</a> · <a href="#how-it-works">How it works</a> · <a href="#contribute">Contribute</a> · <a href="#licence">Licence</a>
+</p>
 
 ![Read Aloud showing a two-column page with the spoken word highlighted](docs/wide.png)
 
