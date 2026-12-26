@@ -19,7 +19,7 @@ ruff format --check .
 pytest
 ```
 
-The tests need no sound card and no internet. GitHub runs them on Windows, macOS and Linux.
+The tests need no sound card and no internet. GitHub runs them on Windows and Linux. The maintainer runs them on macOS.
 
 - Work on a branch and keep each pull request to one subject.
 - Add a test for every bug you fix. `tests/test_layout.py` builds pages from plain text, so most reading-order problems can be reproduced in a few lines.
